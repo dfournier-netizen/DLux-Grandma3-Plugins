@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GMA3 DataVersion="2.3.2.0">
+    <Macro Name="DP Build (start slot)" Guid="9A 9E C2 FA D4 B6 46 73 A3 1C CA E9 3B 6C 2E 45">
+        <MacroLine Guid="28 93 C3 3C 3D 6E 46 47 9C A5 5E C3 87 77 6E 49" Command="Plugin &quot;DLux Positions&quot; &quot;start=?&quot;"/>
+    </Macro>
+</GMA3>
