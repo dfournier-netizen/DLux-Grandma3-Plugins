@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GMA3 DataVersion="2.3.2.0">
+    <Macro Name="DP Seq Icons" Guid="24 35 51 EB 45 32 4F 26 8B BC 27 F1 51 CF 16 11">
+        <MacroLine Guid="3F EC 4A 20 A8 80 42 0F 86 15 CD E0 6B 98 EB 8B" Command="Plugin &quot;DLux PosSeqs&quot; &quot;icons&quot;"/>
+    </Macro>
+</GMA3>
