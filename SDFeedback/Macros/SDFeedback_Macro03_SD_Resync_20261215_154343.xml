@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GMA3 DataVersion="2.3.2.0">
+    <Macro Name="SD Resync" Guid="B4 34 6C DA 96 62 48 F1 88 16 54 1D 07 55 E5 41">
+        <MacroLine Guid="BA 6C B2 A7 75 B4 47 25 94 04 04 3A 08 56 4D 4E" Command="Plugin &quot;SDFeedback&quot; &quot;resync&quot;"/>
+    </Macro>
+</GMA3>

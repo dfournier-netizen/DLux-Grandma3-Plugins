@@ -11,6 +11,7 @@ Lua plugins for grandMA3. Current builds target grandMA3 2.5.1 (onPC and console
 | [MATrick Builder](MATrickBuilder/) | 2.1.1 | Builds the MATrick sequences, tags and layouts in one run |
 | [Layout Builder](LayoutBuilder/) | 1.7.3 | Places pool objects on a layout grid with a default action; detects collisions with what's already on a layout and can match its existing grid |
 | [CreateFixtureGroups](CreateFixtureGroups/) | 2.9.0 | Generates groups from the patch: odds/evens, fixture types, position zones, LX / booms / ground rows, and cell groups in the fixture's native grid |
+| [SDQuickeys](SDQuickeys/) | 1.0.0 | Creates Quickeys 2001-2055 (`SD_<KEY>`) that the Companion Stream Deck program and keypad pages press, and checks each key's code |
 
 ### In development
 
@@ -18,6 +19,7 @@ Lua plugins for grandMA3. Current builds target grandMA3 2.5.1 (onPC and console
 |---|---|---|---|
 | [DLux Cookbook](DLuxCookbook/) | 1.0.0 | Converts sequences stored with hard values into recipe-based sequences (presets + groups + recipe lines), or captures the programmer into a recipe-based sequence | Not yet console-tested |
 | [DLux Bridge](Dlux%20Bridge/) | 0.1.4 | Console-side feedback for the DLux FaderWing motorized fader controller | Bench spike |
+| [SDFeedback](SDFeedback/) | - | Sends live names, colours and states (groups, presets, sequences, macros, executors, masters) to Bitfocus Companion over OSC for Stream Deck keys | Diagnostic (SDDiag 0.1) run on onPC; plugin not built yet |
 
 Also pending console tests: SeqTools Cues & Recipes mode, and Appearance Assigner background thumbnails.
 

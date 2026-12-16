@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GMA3 DataVersion="2.3.2.0">
+    <Macro Name="SD Seq 1-50" Guid="4C 5F 0F CA 05 96 4A 38 B4 23 3A 35 7D 2B 01 F7">
+        <MacroLine Guid="23 C8 DF 2D 56 3E 4B 6F 87 7D 9F 13 84 DE EF 4C" Command="SetGlobalVar &quot;SD_LIST_SEQ&quot; &quot;1 Thru 50&quot;"/>
+    </Macro>
+</GMA3>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GMA3 DataVersion="2.3.2.0">
+    <Macro Name="SD Start" Guid="D4 51 F8 38 07 6D 43 8C 8F 84 51 BD 72 17 2E 63">
+        <MacroLine Guid="84 01 90 BC F8 51 4A 62 92 AB E9 8B 03 5A 04 75" Command="Plugin &quot;SDFeedback&quot;"/>
+    </Macro>
+</GMA3>

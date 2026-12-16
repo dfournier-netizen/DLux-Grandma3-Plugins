@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GMA3 DataVersion="2.3.2.0">
+    <Macro Name="SD Views All" Guid="AF 7E 97 7A 26 4C 46 81 9E F9 05 50 A8 1B 5A 03">
+        <MacroLine Guid="53 43 BB E0 FB 01 4C 62 9F 1D BA F4 97 AB 24 8A" Command="SetGlobalVar &quot;SD_LIST_VIEW&quot; &quot;&quot;"/>
+    </Macro>
+</GMA3>

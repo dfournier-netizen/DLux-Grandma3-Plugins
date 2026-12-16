@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GMA3 DataVersion="2.3.2.0">
+    <Macro Name="SD Macros 1-20" Guid="0F 88 74 93 D6 CA 45 DB B1 3B 85 D7 A2 BB FA B7">
+        <MacroLine Guid="C8 EB 37 8E 65 CD 4B F7 B1 3E 30 B3 C0 19 4E E7" Command="SetGlobalVar &quot;SD_LIST_MAC&quot; &quot;1 Thru 20&quot;"/>
+    </Macro>
+</GMA3>

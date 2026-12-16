@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GMA3 DataVersion="2.3.2.0">
+    <Macro Name="SD Stop" Guid="1C 0C 8C B4 B1 48 4F 25 AE FF E9 8C B1 3C 6A E5">
+        <MacroLine Guid="AE 48 0B B6 77 EA 4F C9 93 65 94 BF D7 CF 49 C1" Command="Plugin &quot;SDFeedback&quot; &quot;stop&quot;"/>
+    </Macro>
+</GMA3>

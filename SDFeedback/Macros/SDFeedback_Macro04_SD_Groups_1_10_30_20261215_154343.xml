@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GMA3 DataVersion="2.3.2.0">
+    <Macro Name="SD Groups 1-10 + 30" Guid="D4 4E BC E2 12 FD 40 50 97 4B C5 6D 79 3A 58 2F">
+        <MacroLine Guid="7A D7 0D D5 DD 39 47 AB 91 0F A2 C7 5E 4D 6B 13" Command="SetGlobalVar &quot;SD_LIST_GRP&quot; &quot;1 Thru 10 + 30&quot;"/>
+    </Macro>
+</GMA3>

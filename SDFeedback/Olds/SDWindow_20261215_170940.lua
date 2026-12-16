@@ -1,0 +1,97 @@
+--[[
+  SDWindow  -- component of the SDFeedback plugin (grandMA3 2.5.1)
+  ASCII only.
+
+  Called by Companion's window keys:
+    Plugin "SDFeedback"."SDWindow" "<disp>,<place>,<x>,<y>,<w>,<h>,<windowType>,<presetpooltype>"
+  e.g. "1,right,36,0,36,36,WindowPresetPool,3"   or   "1,br,,,,,window3d,"
+
+  1. x/y/w/h empty -> computed from <place> and the display's window area
+     (2 x REQUESTEDW/H of ScreenContent <disp>, half-cell units).
+  2. Deletes every window on that display that overlaps the region, even partly
+     ("Delete ScreenContent d.i /NoConfirm", highest index first).
+  3. Stores the new window:
+     Store ScreenContent d "<type>" minW=2 minH=2 x= y= w= h= [presetpooltype=n]
+  Problems go to the System Monitor as "SDWindow: ...".
+
+  Tested on 2.5.1.1 (SDDiag 0.5.1): the delete form works without a pop-up,
+  MA refuses to store over an existing window ("Cannot Create Object"),
+  y = 0 is the top.
+--]]
+
+local function P(fmt, ...) Printf("%s", "SDWindow: " .. string.format(fmt, ...)) end
+
+local function get(fn)
+    local ok, v = pcall(fn)
+    if ok then return v end
+    return nil
+end
+
+local function kids(h)
+    return (h and get(function() return h:Children() end)) or {}
+end
+
+local function num(v)
+    return tonumber((tostring(v or ""):gsub("[<>%s]", "")))
+end
+
+local function prop(h, n)
+    return get(function() return h:Get(n, Enums.Roles.Display) end)
+end
+
+-- placement fractions: x, y, w, h
+local PLACES = {
+    full = { 0, 0, 1, 1 }, left = { 0, 0, .5, 1 }, right = { .5, 0, .5, 1 },
+    top = { 0, 0, 1, .5 }, bottom = { 0, .5, 1, .5 },
+    tl = { 0, 0, .5, .5 }, tr = { .5, 0, .5, .5 }, bl = { 0, .5, .5, .5 }, br = { .5, .5, .5, .5 },
+}
+
+local function split(s)
+    local t = {}
+    for f in (s .. ","):gmatch("([^,]*),") do t[#t + 1] = (f:gsub("^%s+", ""):gsub("%s+$", "")) end
+    return t
+end
+
+local function overlaps(a, b)
+    return a.x < b.x + b.w and b.x < a.x + a.w and a.y < b.y + b.h and b.y < a.y + a.h
+end
+
+return function(_, arg)
+    arg = tostring(arg or "")
+    if not arg:find(",", 1, true) then return end          -- not a window call: nothing to do
+    local f = split(arg)
+    local d = tonumber(f[1])
+    local place = (f[2] ~= "" and f[2] or "full"):lower()
+    local typ, ppt = f[7], f[8]
+    if not d or not typ or typ == "" then P("bad argument '%s'", arg); return end
+
+    local sc = kids(kids(get(CurrentScreenConfig))[1])[d]
+    if not sc then P("display %d has no screen content", d); return end
+    local W, H = (num(prop(sc, "REQUESTEDW")) or 0) * 2, (num(prop(sc, "REQUESTEDH")) or 0) * 2
+
+    local r = { x = tonumber(f[3]), y = tonumber(f[4]), w = tonumber(f[5]), h = tonumber(f[6]) }
+    if not (r.x and r.y and r.w and r.h) then
+        local p = PLACES[place]
+        if not p then P("unknown place '%s'", place); return end
+        if W <= 0 or H <= 0 then P("display %d size unknown", d); return end
+        r = { x = math.floor(W * p[1]), y = math.floor(H * p[2]), w = math.floor(W * p[3]), h = math.floor(H * p[4]) }
+    end
+    if r.w < 1 or r.h < 1 then P("empty region in '%s'", arg); return end
+
+    -- delete every window touching the region, highest index first
+    local hits = {}
+    for i, w in ipairs(kids(sc)) do
+        local b = { x = num(prop(w, "X")), y = num(prop(w, "Y")), w = num(prop(w, "W")), h = num(prop(w, "H")) }
+        if b.x and b.y and b.w and b.h and overlaps(r, b) then hits[#hits + 1] = i end
+    end
+    for k = #hits, 1, -1 do
+        local c = string.format("Delete ScreenContent %d.%d /NoConfirm", d, hits[k])
+        local ret = tostring(Cmd(c))
+        if ret ~= "OK" then P("'%s' returned '%s'", c, ret) end
+    end
+
+    local c = string.format('Store ScreenContent %d "%s" minW=2 minH=2 x=%d y=%d w=%d h=%d', d, typ, r.x, r.y, r.w, r.h)
+    if ppt and ppt ~= "" then c = c .. " presetpooltype=" .. ppt end
+    local ret = tostring(Cmd(c))
+    if ret ~= "OK" then P("'%s' returned '%s'", c, ret) end
+end

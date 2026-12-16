@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GMA3 DataVersion="2.3.2.0">
+    <Macro Name="SD Color Presets 1-32" Guid="F6 9A AE 58 31 F8 48 48 B5 5B 46 DB 0F 67 49 7C">
+        <MacroLine Guid="BA 28 C4 51 01 94 4E AA AF FC 83 E1 1E BB 4A CC" Command="SetGlobalVar &quot;SD_LIST_PRE_4&quot; &quot;1 Thru 32&quot;"/>
+    </Macro>
+</GMA3>
