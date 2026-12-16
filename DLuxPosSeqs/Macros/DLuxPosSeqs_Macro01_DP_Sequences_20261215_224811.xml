@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GMA3 DataVersion="2.3.2.0">
+    <Macro Name="DP Sequences" Guid="51 E6 4E 66 F7 B0 4B 84 9B C2 72 43 4D C6 F4 8E">
+        <MacroLine Guid="E5 06 A8 86 A5 7B 43 DF A4 16 8F E0 74 5A DD 24" Command="Plugin &quot;DLux PosSeqs&quot; &quot;group=TEST LX; seq=2501; app=2601&quot;"/>
+    </Macro>
+</GMA3>
